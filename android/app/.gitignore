@@ -1,0 +1,25 @@
+/build/*
+!/build/.npmkeep
+# Android generated files
+.gradle/
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+
+# Generated Capacitor web assets
+android/app/src/main/assets/public/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Signing credentials
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Personal backups
+*backup*.json

@@ -1,0 +1,183 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --accent: #23bb16;
+  --accent-soft: #90f188;
+  --page: #f3f3e9;
+  --surface: #ffffff;
+  --ink: #0f1d07;
+  --muted: #0f1d07b3;
+  --border: #0f1d071a;
+}
+
+:root[data-theme="dark"] {
+  --accent: #90f188;
+  --accent-soft: #23bb16;
+  --page: #10140f;
+  --surface: #1b2119;
+  --ink: #f3f3e9;
+  --muted: #f3f3e9b3;
+  --border: #ffffff1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  transition: background-color 350ms ease, color 350ms ease;
+}
+
+.nav-link {
+  color: var(--muted);
+  transition: color 200ms ease;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 21px;
+  cursor: pointer;
+  transition: transform 250ms ease, background-color 250ms ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(18deg);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: #0f1d07;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  animation: theme-reveal 650ms ease-in-out forwards;
+}
+
+@keyframes theme-reveal {
+  to {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html {
+  scroll-padding-top: 1.5rem;
+}
+
+.mobile-menu-toggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.mobile-menu-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  #home {
+    padding-top: 3.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  #home h1 {
+    font-size: clamp(2.8rem, 12vw, 4.25rem);
+    line-height: 1.04;
+  }
+
+  #home .clock-artwork {
+    max-width: min(82vw, 330px);
+  }
+}
+
+
+/* Workspace sidebar: keep the long navigation list scrollable without a bulky
+   browser-default scrollbar. Colours are taken from the existing theme tokens. */
+.workspace-nav-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 34%, transparent) transparent;
+  scroll-behavior: smooth;
+}
+
+.workspace-nav-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.workspace-nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.workspace-nav-scroll::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 34%, transparent);
+  background-clip: content-box;
+}
+
+.workspace-nav-scroll:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent) 72%, transparent);
+  background-clip: content-box;
+}
